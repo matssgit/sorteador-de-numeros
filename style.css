@@ -1,0 +1,190 @@
+/* Configurações Globais e Variáveis Modernas */
+:root {
+   --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+   --secondary-color: #00dbde;
+   --accent-color: #fc00ff;
+   --bg-dark: #0f172a;
+   --glass-bg: rgba(255, 255, 255, 0.95);
+   --text-main: #1e293b;
+}
+
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body {
+   font-family: "Poppins", sans-serif; /* Recomendo importar do Google Fonts */
+   background: var(--bg-dark);
+   background-image: radial-gradient(
+         at 0% 0%,
+         rgba(102, 126, 234, 0.15) 0px,
+         transparent 50%
+      ),
+      radial-gradient(at 100% 100%, rgba(252, 0, 255, 0.1) 0px, transparent 50%);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   min-height: 100vh;
+   padding: 20px;
+}
+
+/* Container com Efeito Card Elegante */
+.container {
+   background: var(--glass-bg);
+   padding: 2rem;
+   border-radius: 24px;
+   width: 95%; /* Ocupa quase tudo em telas pequenas */
+   max-width: 450px; /* Limite para telas grandes */
+   margin: 20px auto;
+   display: flex;
+   flex-direction: column;
+   gap: 1.5rem; /* Cria um espaçamento uniforme entre as seções */
+   overflow: hidden; /* Garante que nada saia das bordas arredondadas */
+}
+header h1 {
+   font-size: 2rem;
+   background: var(--primary-gradient);
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   margin-bottom: 0.5rem;
+}
+
+header p {
+   color: #64748b;
+   font-size: 0.9rem;
+   margin-bottom: 2rem;
+}
+
+.range-group {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+   gap: 1rem;
+   width: 100%;
+}
+
+/* Inputs Refinados */
+input[type="number"] {
+   width: 100%;
+   min-width: 0; /* Vital para o Grid não estourar */
+   padding: 0.8rem;
+   border: 2px solid #e2e8f0;
+   border-radius: 12px;
+   font-size: 1rem;
+}
+
+input[type="number"]:focus {
+   border-color: #667eea;
+   box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+   background: white;
+}
+
+/* Botões com Efeito de Elevação */
+button {
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   font-size: 0.85rem;
+   padding: 1rem;
+   border-radius: 14px;
+   border: none;
+   cursor: pointer;
+   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#btn-sortear {
+   background: var(--primary-gradient);
+   color: white;
+   box-shadow: 0 10px 20px rgba(118, 75, 162, 0.3);
+}
+
+#btn-sortear:hover:not(:disabled) {
+   transform: translateY(-5px);
+   box-shadow: 0 15px 30px rgba(118, 75, 162, 0.4);
+}
+
+#btn-reiniciar {
+   background: #f1f5f9;
+   color: #64748b;
+}
+
+#btn-reiniciar:hover:not(:disabled) {
+   background: #e2e8f0;
+   color: #1e293b;
+}
+
+#lista-resultado {
+   margin-top: 1.5rem;
+   display: grid;
+   /* Cria colunas automáticas que se ajustam ao tamanho do número */
+   grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+   gap: 1rem;
+   justify-items: center; /* Centraliza a bolinha dentro da célula do grid */
+   max-height: 300px; /* Adiciona um limite de altura se houver muitos números */
+   overflow-y: auto; /* Adiciona scroll se ultrapassar a altura máxima */
+   padding: 10px;
+}
+
+/* Números Sorteados com Estilo de "Gema" */
+.numero-sorteado {
+   background: var(--primary-gradient);
+   color: white;
+   width: 50px;
+   height: 50px;
+   font-size: 1.2rem;
+   border-radius: 50%; /* Torna perfeitamente circular */
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+   transition: transform 0.2s;
+}
+
+.numero-sorteado:hover {
+   transform: scale(1.1); /* Efeito de destaque ao passar o mouse */
+}
+
+/* Checkbox Customizado (Simples e Elegante) */
+.checkbox-group {
+   display: flex;
+   align-items: center;
+   gap: 0.8rem;
+   width: fit-content;
+   padding: 0.5rem 0;
+}
+
+.checkbox-group label {
+   margin: 0; /* Remove margens que podem desalinhá-lo com o input */
+   font-size: 0.9rem;
+   color: #64748b;
+}
+
+.checkbox-group input[type="checkbox"] {
+   accent-color: #764ba2;
+}
+
+@keyframes bounceIn {
+   0% {
+      transform: scale(0);
+      opacity: 0;
+   }
+   100% {
+      transform: scale(1);
+      opacity: 1;
+   }
+}
+
+@media (max-width: 480px) {
+   .container {
+      padding: 1.5rem;
+   }
+
+   .actions {
+      flex-direction: column;
+      width: 100%;
+   }
+
+   button {
+      width: 100%; /* Botões ocupam a largura toda no celular */
+   }
+}

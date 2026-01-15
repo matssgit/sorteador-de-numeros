@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Sorteador de Números</title>
+      <link rel="stylesheet" href="style.css" />
+   </head>
+   <body>
+      <main class="container">
+         <header>
+            <h1>Sorteador de Números</h1>
+            <p>Escolha o intervalo e a quantidade desejada</p>
+         </header>
+
+         <section class="configuracoes">
+            <div class="input-group">
+               <label for="quantidade">Quantidade de números</label>
+               <input type="number" id="quantidade" min="1" value="1" />
+            </div>
+
+            <div class="range-group">
+               <div class="input-group">
+                  <label for="min">Do número</label>
+                  <input type="number" id="min" value="1" />
+               </div>
+               <div class="input-group">
+                  <label for="max">Até o número</label>
+                  <input type="number" id="max" value="100" />
+               </div>
+            </div>
+
+            <div class="checkbox-group">
+               <input type="checkbox" id="nao-repetir" />
+               <label for="nao-repetir">Não repetir números</label>
+            </div>
+
+            <div class="actions">
+               <button id="btn-sortear" onclick="sortear()">Sortear</button>
+               <button id="btn-reiniciar" onclick="reiniciar()" disabled>
+                  Reiniciar
+               </button>
+            </div>
+         </section>
+
+         <section class="resultado">
+            <h2>Resultado:</h2>
+            <div id="lista-resultado">
+               <span class="placeholder">Os números aparecerão aqui...</span>
+            </div>
+         </section>
+      </main>
+
+      <script src="app.js"></script>
+   </body>
+</html>
